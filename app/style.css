@@ -1,0 +1,113 @@
+/* Dompet Keluarga — gaya asli: krem hangat, hijau dompet, aksen kunyit.
+   Hanya font sistem: Georgia untuk judul, system-ui untuk isi. */
+:root {
+  --bg: #f7f3ea;
+  --surface: #fffdf8;
+  --ink: #233026;
+  --muted: #6b7568;
+  --line: #e3dcc9;
+  --green: #256b45;
+  --green-soft: #e3efe6;
+  --amber: #d98e1f;
+  --red: #c0392b;
+  --red-soft: #fbe9e6;
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+  font-size: 16px;
+  line-height: 1.55;
+}
+.wrap { max-width: 1080px; margin: 0 auto; padding: 0 20px; }
+h1, h2, h3 { font-family: Georgia, "Times New Roman", serif; line-height: 1.2; margin: 0 0 8px; }
+h1 { font-size: 32px; }
+h2 { font-size: 21px; }
+a { color: var(--green); }
+.muted { color: var(--muted); font-size: 14px; }
+.num { text-align: right; font-variant-numeric: tabular-nums; }
+.in { color: var(--green); font-weight: 700; }
+.bad-text { color: var(--red); font-weight: 700; }
+
+/* Header */
+.site-header { background: var(--green); color: #fff; position: sticky; top: 0; z-index: 10; }
+.header-inner { display: flex; align-items: center; gap: 24px; min-height: 56px; flex-wrap: wrap; }
+.brand { color: #fff; text-decoration: none; font-family: Georgia, serif; font-size: 20px; font-weight: 700; padding: 10px 0; }
+.brand-mark { color: #f2c14e; }
+#nav { display: flex; gap: 4px; flex-wrap: wrap; margin-left: auto; }
+#nav a { color: #dceadf; text-decoration: none; padding: 8px 12px; border-radius: 8px; font-size: 15px; }
+#nav a:hover { background: rgba(255, 255, 255, 0.14); color: #fff; }
+#nav a.active { background: #fff; color: var(--green); font-weight: 700; }
+
+/* Hero & kartu */
+#view { padding: 28px 20px 40px; }
+.hero { display: flex; gap: 24px; align-items: flex-start; margin-bottom: 20px; flex-wrap: wrap; }
+.hero > div:first-child { flex: 1 1 480px; }
+.hero h1 { font-size: 38px; }
+.lede { font-size: 17px; color: #3d4a40; max-width: 640px; }
+.hero-note { background: var(--surface); border: 1px solid var(--line); border-left: 5px solid var(--amber); border-radius: 12px; padding: 16px 20px; min-width: 240px; }
+.hero-note strong { display: block; font-size: 13px; text-transform: uppercase; letter-spacing: 0.04em; color: var(--muted); }
+.hero-note span { display: block; font-family: Georgia, serif; font-size: 30px; font-weight: 700; color: var(--green); margin: 4px 0; }
+.card { background: var(--surface); border: 1px solid var(--line); border-radius: 14px; padding: 20px 22px; margin-bottom: 20px; }
+.card h2 { margin-bottom: 4px; }
+.grid-4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; margin-bottom: 20px; }
+.grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-bottom: 20px; }
+.grid-2 > .card { margin-bottom: 0; }
+.stat { padding: 18px; }
+.stat-label { font-size: 13px; text-transform: uppercase; letter-spacing: 0.04em; color: var(--muted); }
+.stat-value { font-family: Georgia, serif; font-size: 27px; font-weight: 700; margin: 6px 0 2px; }
+.stat.good .stat-value { color: var(--green); }
+.stat.bad .stat-value { color: var(--red); }
+.stat-sub { font-size: 13px; color: var(--muted); }
+canvas { width: 100%; display: block; }
+
+/* Anggaran */
+.budget-row { margin-bottom: 16px; }
+.budget-head { display: flex; justify-content: space-between; gap: 12px; align-items: baseline; margin-bottom: 6px; }
+.dot { display: inline-block; width: 11px; height: 11px; border-radius: 50%; margin-right: 7px; }
+.bar { background: #ece6d4; border-radius: 6px; height: 12px; overflow: hidden; }
+.bar-fill { background: var(--green); height: 100%; border-radius: 6px; }
+.bar-fill.warn { background: var(--amber); }
+.bar-fill.over { background: var(--red); }
+.budget-nums { display: flex; justify-content: space-between; gap: 10px; flex-wrap: wrap; font-size: 14px; margin-top: 8px; }
+.alert { background: var(--red-soft); border: 1px solid #f0c4bd; color: #7d1f14; border-radius: 12px; padding: 14px 18px; margin-bottom: 20px; }
+
+/* Tabel transaksi */
+.tx-table { width: 100%; border-collapse: collapse; font-size: 15px; }
+.tx-table th, .tx-table td { padding: 9px 8px; border-bottom: 1px solid var(--line); text-align: left; }
+.tx-table th { font-size: 13px; text-transform: uppercase; letter-spacing: 0.04em; color: var(--muted); }
+.tx-table tfoot td { font-weight: 700; border-bottom: none; }
+.filters { display: flex; gap: 16px; flex-wrap: wrap; margin: 12px 0 16px; }
+.filters label, .form-grid label, .calc { font-size: 14px; font-weight: 600; color: #3d4a40; display: block; }
+.filters select, .form-grid input, .form-grid select, .calc input {
+  display: block; margin-top: 4px; padding: 9px 10px; border: 1px solid #cfc8b2;
+  border-radius: 8px; background: #fff; font: inherit; font-size: 15px; width: 100%;
+}
+.form-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; align-items: end; }
+.btn { background: var(--green); color: #fff; border: none; border-radius: 8px; padding: 11px 18px; font: inherit; font-weight: 700; cursor: pointer; }
+.btn:hover { background: #1d5437; }
+.page-head { margin-bottom: 20px; }
+.calc input { max-width: 220px; }
+
+/* Footer */
+.site-footer { border-top: 1px solid var(--line); padding: 22px 0 30px; color: var(--muted); font-size: 14px; }
+
+/* Telepon */
+@media (max-width: 760px) {
+  h1 { font-size: 27px; }
+  .hero h1 { font-size: 30px; }
+  .grid-4 { grid-template-columns: 1fr 1fr; }
+  .grid-2 { grid-template-columns: 1fr; }
+  .form-grid { grid-template-columns: 1fr 1fr; }
+  .header-inner { gap: 8px; }
+  #nav { margin-left: 0; padding-bottom: 8px; }
+  #nav a { padding: 7px 9px; font-size: 14px; }
+  .tx-table { font-size: 13.5px; }
+  .tx-table th:nth-child(3), .tx-table td:nth-child(3) { display: none; }
+}
+@media (max-width: 420px) {
+  .grid-4 { grid-template-columns: 1fr; }
+  .form-grid { grid-template-columns: 1fr; }
+}
